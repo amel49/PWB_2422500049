@@ -34,7 +34,7 @@
         </div>
       </div>
     </div>
-    <<!-- Sidebar Menu -->
+    <!-- Sidebar Menu -->
 <nav class="mt-2">
     <ul class="nav nav-pills nav-sidebar flex-column"
         data-widget="treeview"
@@ -69,6 +69,14 @@
                         <p>Produk</p>
                     </a>
                 </li>
+                 <!-- Kota -->
+<li class="nav-item">
+    <a href="<?= base_url('index.php/admin/kota') ?>"
+       class="nav-link">
+        <i class="far fa-circle nav-icon"></i>
+        <p>Kota</p>
+    </a>
+</li>
             </ul>
         </li>
 

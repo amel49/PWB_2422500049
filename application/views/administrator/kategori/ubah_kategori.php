@@ -1,48 +1,49 @@
-
 <div class="content-wrapper">
-    <section class="content-header">
+    <div class="content-header">
         <div class="container-fluid">
-            <h1>Ubah Kategori</h1>
-        </div>
-    </section>
-
-    <section class="content">
-        <div class="container-fluid">
-            <div class="card">
-                <div class="card-body">
-
-                    <?= form_open('admin/kategori/ubah/' . $kategori['id_kategori']) ?>
-
-                    <div class="form-group">
-                        <label>Nama Kategori</label>
-                        <input type="text"
-                               name="nama_kategori"
-                               class="form-control"
-                               value="<?= html_escape(set_value('nama_kategori', $kategori['nama'])) ?>"
-                               required>
-                        <?= form_error('nama_kategori', '<small class="text-danger">', '</small>') ?>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Deskripsi</label>
-                        <textarea name="deskripsi_kategori"
-                                  class="form-control"
-                                  rows="4"><?= html_escape(set_value('deskripsi_kategori', $kategori['deskripsi'])) ?></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">
-                        Simpan Perubahan
-                    </button>
-
-                    <a href="<?= base_url('index.php/admin/kategori') ?>"
-                       class="btn btn-secondary">
-                        Kembali
-                    </a>
-
-                    <?= form_close() ?>
-
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Ubah Kota</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="<?= base_url('admin/Kota2422500049') ?>">Kota</a></li>
+                        <li class="breadcrumb-item active">Ubah Kota</li>
+                    </ol>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+
+    <div class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Form Ubah Kota</h5>
+                            <p class="card-text">
+                                <form method="post" action="<?= base_url('admin/Kota2422500049/proses_ubah') ?>">
+                                    <input type="hidden" name="id_kota" value="<?= $kota->id ?>">
+
+                                    <div class="mb-3">
+                                        <label for="nama_kota" class="form-label">Nama Kota</label>
+                                        <input type="text" class="form-control" name="nama_kota" id="nama_kota" value="<?= $kota->nama ?>" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="deskripsi_kota" class="form-label">Deskripsi</label>
+                                        <textarea name="deskripsi_kota" id="deskripsi_kota" cols="30" rows="10" class="form-control"><?= $kota->deskripsi ?></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                                    <a href="<?= base_url('admin/Kota2422500049') ?>" class="btn btn-danger">Kembali</a>
+                                </form>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

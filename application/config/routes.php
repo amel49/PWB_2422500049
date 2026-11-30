@@ -64,9 +64,27 @@ $route['admin/kategori/hapus/(:num)'] = 'administrator/Kategori_controller/hapus
 
 #produk
 $route['admin/produk'] = 'administrator/Produk_controller/index';
-
 $route['admin/produk/tambah'] = 'administrator/Produk_controller/tambah_produk';
-
 $route['admin/produk/ubah_produk/(:num)'] = 'administrator/Produk_controller/ubah_produk/$1';
-
 $route['admin/produk/hapus_produk/(:num)'] = 'administrator/Produk_controller/hapus_produk/$1';
+
+#Kota
+$route['admin/kota'] = 'administrator/Kota2422500049_controller/index';
+$route['admin/kota/tambah'] = 'administrator/Kota2422500049_controller/tambah_kota';
+$route['admin/kota/ubah/(:num)'] = 'administrator/Kota2422500049_controller/ubah_kota/$1';
+$route['admin/kota/hapus/(:num)'] = 'administrator/Kota2422500049_controller/hapus_kota/$1';
+#pelanggan
+$route['login']    = 'pelanggan_controller/login';
+$route['register'] = 'pelanggan_controller/register';
+$route['logout']   = 'pelanggan_controller/logout';
+$route['profil']   = 'pelanggan_controller/profil';
+
+#ecom
+$route['produk']           = 'produk_controller/detail';
+$route['produk/(:num)']   = 'produk_controller/detail/$1';
+
+#Keranjang
+$route['keranjang']        = 'keranjang_controller/index';
+$route['keranjang/tambah'] = 'keranjang_controller/tambah';
+$route['keranjang/ubah']   = 'keranjang_controller/ubah_keranjang';
+$route['keranjang/hapus']  = 'keranjang_controller/hapus_produk_keranjang';

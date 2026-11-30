@@ -51,13 +51,11 @@ class Produk_model extends CI_Model
 
     // UBAH PRODUK
     public function ubah($data, $id)
-    {
-        $this->db->where('id_produk', $id);
-        $this->db->update($this->_table, $data);
+{
+    $this->db->where('id_produk', $id);
 
-        return $this->db->affected_rows() >= 0
-            && $this->db->error()['code'] == 0;
-    }
+    return $this->db->update($this->_table, $data);
+}
 
     // HAPUS PRODUK
     public function hapus($id)

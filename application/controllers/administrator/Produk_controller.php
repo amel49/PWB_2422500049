@@ -149,6 +149,7 @@ class Produk_controller extends CI_Controller
     // UBAH PRODUK
     public function ubah_produk($id)
     {
+
         $produk = $this->produk_model->get_by_id($id);
 
         if (!$produk) {
@@ -176,8 +177,7 @@ class Produk_controller extends CI_Controller
         $data['title'] = 'Ubah Produk';
         $data['produk'] = $produk;
         $data['list_kategori'] = $this->produk_kategori_model->get_all();
-       $data['list_gambar'] =
-    $this->produk_gambar_model->get_by_produk_id($id);
+       $data['list_gambar'] = $this->produk_gambar_model->get_by_produk_id($id);
 
         $this->load->view('administrator/templates/header', $data);
         $this->load->view('administrator/templates/sidebar');
@@ -185,7 +185,8 @@ class Produk_controller extends CI_Controller
         $this->load->view('administrator/templates/footer');
     }
 
-    // SIMPAN PERUBAHAN PRODUK
+    
+    // SIMPAN PERUBAHAN PRODUK DAN GANTI GAMBAR
     private function __ubah_produk($id)
     {
         $data = array(
@@ -196,14 +197,81 @@ class Produk_controller extends CI_Controller
             'deskripsi'   => ucfirst(trim($this->input->post('deskripsi_produk')))
         );
 
+        // Simpan perubahan data produk
         $berhasil = $this->produk_model->ubah($data, $id);
 
-        $this->session->set_flashdata(
-            'message',
-            $berhasil
-                ? '<div class="alert alert-success">Berhasil mengubah produk!</div>'
-                : '<div class="alert alert-warning">Tidak ada perubahan atau gagal menyimpan produk.</div>'
-        );
+        if (!$berhasil) {
+            $this->session->set_flashdata(
+                'message',
+                '<div class="alert alert-danger">Gagal menyimpan perubahan produk.</div>'
+            );
+            redirect('admin/produk');
+            return;
+        }
+
+        // Proses gambar hanya jika pengguna memilih gambar baru
+        if (
+            isset($_FILES['gambar_produk']['name']) &&
+            !empty($_FILES['gambar_produk']['name'])
+        ) {
+            $config['upload_path'] = FCPATH . 'uploads/produk/';
+            $config['allowed_types'] = 'jpg|jpeg|png|gif';
+            $config['max_size'] = 5000;
+            $config['file_name'] = 'produk-' . $id . '-' . date('YmdHis');
+            $config['overwrite'] = FALSE;
+            $config['remove_spaces'] = TRUE;
+
+            if (!is_dir($config['upload_path'])) {
+                mkdir($config['upload_path'], 0755, TRUE);
+            }
+
+            $this->load->library('upload');
+            $this->upload->initialize($config);
+
+            if ($this->upload->do_upload('gambar_produk')) {
+                $upload_data = $this->upload->data();
+
+                // Hapus gambar lama setelah gambar baru berhasil diunggah
+                $gambar_lama = $this->produk_gambar_model
+                    ->get_by_produk_id($id);
+
+                foreach ($gambar_lama as $gambar) {
+                    $path_lama = FCPATH . 'uploads/produk/'
+                        . $gambar['nama_gambar'];
+
+                    if (is_file($path_lama)) {
+                        unlink($path_lama);
+                    }
+
+                    $this->produk_gambar_model
+                        ->hapus($gambar['id_gambar']);
+                }
+
+                // Simpan nama gambar baru ke database
+                $this->produk_gambar_model->tambah(array(
+                    'nama_gambar' => $upload_data['file_name'],
+                    'produk_id'   => $id
+                ));
+
+                $this->session->set_flashdata(
+                    'message',
+                    '<div class="alert alert-success">Produk dan gambar berhasil diubah!</div>'
+                );
+            } else {
+                // Data produk tetap tersimpan, gambar lama dipertahankan
+                $this->session->set_flashdata(
+                    'message',
+                    '<div class="alert alert-warning">Data produk tersimpan, tetapi gambar gagal diunggah: '
+                    . html_escape($this->upload->display_errors('', ''))
+                    . '</div>'
+                );
+            }
+        } else {
+            $this->session->set_flashdata(
+                'message',
+                '<div class="alert alert-success">Data produk berhasil diubah. Gambar tetap seperti sebelumnya.</div>'
+            );
+        }
 
         redirect('admin/produk');
     }

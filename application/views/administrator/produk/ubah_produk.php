@@ -1,112 +1,104 @@
-
+<!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
-
-    <section class="content-header">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
         <div class="container-fluid">
-            <h1>Ubah Produk</h1>
-        </div>
-    </section>
-
-    <section class="content">
-        <div class="container-fluid">
-
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">Form Ubah Produk</h3>
-                </div>
-
-                <div class="card-body">
-
-                    <?= form_open('admin/produk/ubah_produk/' . $produk['id_produk']) ?>
-
-                    <div class="form-group">
-                        <label>Nama Produk</label>
-                        <input type="text"
-                               name="nama_produk"
-                               class="form-control"
-                               value="<?= html_escape(set_value('nama_produk', $produk['nama'])) ?>"
-                               required>
-                        <?= form_error('nama_produk', '<small class="text-danger">', '</small>') ?>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Kategori</label>
-                        <select name="kategori_produk" class="form-control" required>
-                            <option value="">-- Pilih Kategori --</option>
-
-                            <?php foreach ($list_kategori as $kategori): ?>
-                                <option
-                                    value="<?= $kategori['id_kategori'] ?>"
-                                    <?= (string) set_value(
-                                        'kategori_produk',
-                                        $produk['categori_id']
-                                    ) === (string) $kategori['id_kategori']
-                                        ? 'selected'
-                                        : '' ?>>
-                                    <?= html_escape($kategori['nama']) ?>
-                                </option>
-                            <?php endforeach; ?>
-
-                        </select>
-                        <?= form_error('kategori_produk', '<small class="text-danger">', '</small>') ?>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Harga</label>
-                        <input type="number"
-                               name="harga_produk"
-                               class="form-control"
-                               value="<?= html_escape(set_value('harga_produk', $produk['harga'])) ?>"
-                               min="0"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Stok</label>
-                        <input type="number"
-                               name="stok_produk"
-                               class="form-control"
-                               value="<?= html_escape(set_value('stok_produk', $produk['stok'])) ?>"
-                               min="0">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Deskripsi</label>
-                        <textarea name="deskripsi_produk"
-                                  class="form-control"
-                                  rows="4"><?= html_escape(set_value('deskripsi_produk', $produk['deskripsi'])) ?></textarea>
-                    </div>
-                    <div class="form-group">
-    <label>Gambar Produk Saat Ini</label>
-    <div>
-        <?php if (!empty($list_gambar)): ?>
-            <?php foreach ($list_gambar as $gambar): ?>
-                <img
-                    src="<?= base_url('uploads/produk/' . $gambar['nama_gambar']) ?>"
-                    alt="Gambar Produk"
-                    style="width: 180px; margin: 5px; border: 1px solid #ddd; padding: 5px;"
-                >
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p class="text-muted">Belum ada gambar produk.</p>
-        <?php endif; ?>
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Ubah Produk</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Starter Page</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
     </div>
-</div>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i> Simpan Perubahan
-                    </button>
+    <!-- /.content-header -->
 
-                    <a href="<?= base_url('index.php/admin/produk') ?>"
-                       class="btn btn-secondary">
-                        Kembali
-                    </a>
+    <!-- Main content -->
+    <div class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">
+                            <form method="post"
+      action="<?= base_url('index.php/admin/produk/ubah_produk/' . $produk['id_produk']) ?>"
+      enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="nama_produk" class="form-label">Nama produk</label>
+                                    <input type="text" class="form-control" name="nama_produk" id="nama_produk" aria-describedby="Nama produk" value="<?= $produk['nama'] ?>">
+                                    <small class="text-danger"><em><?= form_error('nama_produk') ?></em></small>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="kategori_produk" class="form-label">Kategori produk</label>
+                                    <select class="form-select" name="kategori_produk" id="kategori_produk">
+                                        <option value="" selected>-- pilih kategori --</option>
 
-                    <?= form_close() ?>
+                                        <?php foreach ($list_kategori as $kategori) : ?>
+                                            <option <?= ($produk['categori_id'] == $kategori['id_kategori']) ? "selected" : '' ?> value="<?= $kategori['id_kategori'] ?>"><?= $kategori['nama'] ?></option>
+                                        <?php endforeach ?>
+                                    </select>
+                                    <small class="text-danger"><em><?= form_error('kategori_produk') ?></em></small>
 
+                                </div>
+                                <div class="mb-3">
+                                    <label for="harga_produk" class="form-label">Harga</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text" id="basic-addon1">Rp</span>
+                                        <input type="number" name="harga_produk" id="harga_produk" class="form-control" value="<?= $produk['harga'] ?>">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="stok_produk" class="form-label">Stok produk</label>
+                                    <input type="text" class="form-control" name="stok_produk" id="stok_produk" aria-describedby="Stok produk" value="<?= $produk['stok'] ?>">
+                                    <small class="text-danger"><em><?= form_error('stok_produk') ?></em></small>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="gambar_produk" class="form-label">Gambar Produk</label>
+                                    <input class="form-control" type="file" id="gambar_produk" name="gambar_produk[]" multiple>
+                                </div>
+                                <?php
+                                
+                                // get gambar dengan id produk
+                                // $list_gambar = $produk['id_produk'];
+                                
+                                ?>
+                                <div class="row mb-3">
+                                    <?php foreach ($list_gambar as $gambar) : ?>
+                                        <div class="col-lg-3">
+                                            <div class="card" style="width: 18rem;">
+                                                <img src="<?= base_url('uploads/produk/') . $gambar['nama_gambar'] ?>" class="card-img-top">
+                                                <div class="card-body d-grid">
+                                                    <a href="#" class="btn btn-danger">Hapus</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endforeach ?>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="deskripsi_produk" class="form-label">Deskripsi</label>
+                                    <textarea name="deskripsi_produk" id="deskripsi_produk" cols="30" rows="10" class="form-control"><?= $produk['deskripsi'] ?></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Ubah</button>
+                                <a href="<?= base_url('administrator/produk') ?>" class="btn btn-danger">Kembali</a>
+                            </form>
+                            </p>
+                        </div>
+                    </div>
+                    
                 </div>
+                <!-- /.col-md-6 -->
+
             </div>
-
-        </div>
-    </section>
-
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content -->
 </div>
+<!-- /.content-wrapper -->
