@@ -92,3 +92,10 @@ $route['keranjang/hapus']  = 'keranjang_controller/hapus_produk_keranjang';
 #Pesanan
 $route['pesanan']        = 'pesanan_controller/index';
 $route['pesanan/tambah'] = 'pesanan_controller/tambah_pesanan';
+
+# pembayaran (sisi pelanggan)
+$route['pembayaran/(:num)'] = 'pembayaran_controller/index/$1';
+
+# pesanan admin
+$route['admin/pesanan'] = 'administrator/admin_pesanan_controller/index';
+$route['admin/pesanan/cetak/(:num)'] = 'administrator/admin_pesanan_controller/cetak_struk/$1';

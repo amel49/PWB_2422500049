@@ -80,6 +80,15 @@
             </ul>
         </li>
 
+        <!-- Pesanan -->
+        <li class="nav-item">
+            <a href="<?= base_url('index.php/admin/pesanan') ?>"
+               class="nav-link">
+                <i class="nav-icon fas fa-shopping-cart"></i>
+                <p>Pesanan</p>
+            </a>
+        </li>
+
         <!-- Logout -->
         <li class="nav-item">
             <a href="<?= base_url('index.php/admin/logout') ?>"

@@ -38,4 +38,14 @@ class Pesanan_model extends CI_Model
         }
         return false;
     }
+
+    // Semua pesanan + data pelanggan (untuk daftar admin)
+    public function get_all_psnpel()
+    {
+        $this->db->select('pesanan.*, pelanggan.nama_pelanggan, pelanggan.email');
+        $this->db->from($this->_table);
+        $this->db->join('pelanggan', 'pelanggan.id_pelanggan=pesanan.pelanggan_id');
+        $this->db->order_by('pesanan.tanggal_pesanan', 'DESC');
+        return $this->db->get()->result_array();
+    }
 }

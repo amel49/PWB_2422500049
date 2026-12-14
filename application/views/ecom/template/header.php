@@ -10,6 +10,7 @@
     <title>Dashboard - Title</title>
     <!-- <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" /> -->
     <link href="<?= base_url() ?>assets/css/styles.css" rel="stylesheet" />
+    <link href="<?= base_url() ?>assets/ecom.css?v=<?= time() ?>" rel="stylesheet" />
     <script src="<?= base_url() ?>assets/plugins/fontawesome/js/all.js" crossorigin="anonymous"></script>
     <script src="<?= base_url() ?>assets/plugins/jquery/jquery-1.11.0.min.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" type="text/css" href="<?= base_url() ?>assets/plugins/slick/slick.css" />
