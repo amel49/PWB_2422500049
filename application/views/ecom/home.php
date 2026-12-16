@@ -5,6 +5,12 @@
         right: 16px;
     }
 </style>
+<?php if ($this->session->flashdata('message')) : ?>
+<div class="container mt-3">
+    <?= $this->session->flashdata('message') ?>
+</div>
+<?php endif; ?>
+
 <div class="container mb-3">
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
 

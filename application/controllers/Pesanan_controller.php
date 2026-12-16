@@ -13,6 +13,7 @@ class Pesanan_controller extends CI_Controller
         $this->load->model('pesanan_model');
         $this->load->model('pesanan_produk_model');
         $this->load->model('pembayaran_model');
+        $this->load->model('pengiriman_model');
         if (!$this->session->has_userdata('pelanggan_login')) {
             redirect('login');
             die;
@@ -27,8 +28,11 @@ class Pesanan_controller extends CI_Controller
         // cek apakah ada pesanan yang sudah dibuat oleh pelanggan tersebut
         $pesanan = $this->pesanan_model->get_by_pelanggan($pelanggan_id);
         if (!$pesanan) {
-            $this->session->set_flashdata('message', '<div class="alert alert-info">Anda belum memiliki pesanan.</div>');
-            redirect('keranjang');
+            // belum ada pesanan: tampilkan halaman histori yang kosong (tanpa redirect berantai)
+            $data['pesanan'] = [];
+            $this->load->view('ecom/template/header');
+            $this->load->view('ecom/pesanan', $data);
+            $this->load->view('ecom/template/footer');
             return;
         }
 
@@ -52,6 +56,8 @@ class Pesanan_controller extends CI_Controller
             // status pembayaran untuk tombol Bayar Pesanan / Sudah Bayar
             $pembayaran = $this->pembayaran_model->get_by_pesanan($id_pesanan);
             $item['status_pembayaran'] = $pembayaran ? $pembayaran['status'] : null;
+            // resi baru ditampilkan di view kalau sudah bayar
+            $item['pengiriman'] = $this->pengiriman_model->get_by_pesanan($item['id_pesanan']);
             $data['pesanan'][] = $item;
         }
         $this->load->view('ecom/template/header');

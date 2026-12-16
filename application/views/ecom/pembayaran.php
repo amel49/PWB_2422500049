@@ -26,6 +26,14 @@
                 </span>
             </p>
 
+            <?php if (!empty($mode_admin) && !$pembayaran): ?>
+                <p>
+                    <strong>Status:</strong>
+                    <span class="badge bg-warning text-dark">Menunggu Pembayaran</span>
+                </p>
+                <p class="text-muted">Pelanggan belum mengunggah bukti pembayaran.</p>
+            <?php endif; ?>
+
             <?php if ($pembayaran): ?>
                 <p>
                     <strong>Status:</strong>
@@ -41,11 +49,17 @@
                 <?php if (!empty($pembayaran['bukti_bayar'])): ?>
                     <p>
                         Bukti pembayaran sudah diunggah.
+                        <a href="<?= base_url('uploads/pembayaran/' . rawurlencode($pembayaran['bukti_bayar'])) ?>" target="_blank">Lihat bukti</a>
                     </p>
                 <?php endif; ?>
             <?php endif; ?>
 
-            <?php if (!$pembayaran || $pembayaran['status'] !== 'Bayar'): ?>
+            <?php if (!empty($mode_admin)): ?>
+
+                <hr>
+                <a href="<?= base_url('admin/pesanan') ?>" class="btn btn-secondary">Kembali ke Data Pesanan</a>
+
+            <?php elseif (!$pembayaran || $pembayaran['status'] !== 'Bayar'): ?>
 
                 <hr>
                 <form action="<?= base_url('pembayaran/' . $pesanan['id_pesanan']) ?>" method="post" enctype="multipart/form-data" class="d-inline">

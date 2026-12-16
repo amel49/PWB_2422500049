@@ -16,8 +16,9 @@ class Pembayaran_controller extends CI_Controller
     public function index($pesanan_id = null)
     {
         $pelanggan_id = $this->session->userdata('id');
+        $is_admin     = $this->session->has_userdata('admin_login');
 
-        if (!$pelanggan_id) {
+        if (!$pelanggan_id && !$is_admin) {
             redirect('login');
             return;
         }
@@ -27,13 +28,21 @@ class Pembayaran_controller extends CI_Controller
             return;
         }
 
-        // Ambil pesanan dan validasi kepemilikan
         $pesanan = $this->pesanan_model->get_by_id($pesanan_id);
 
-        if (!$pesanan || $pesanan['pelanggan_id'] != $pelanggan_id) {
+        if (!$pesanan) {
             show_404();
             return;
         }
+
+        // Pelanggan pemilik pesanan -> mode biasa (bisa unggah bukti).
+        // Selain itu, admin boleh melihat detail pembayaran (hanya lihat, tanpa unggah).
+        $pemilik = $pelanggan_id && $pesanan['pelanggan_id'] == $pelanggan_id;
+        if (!$pemilik && !$is_admin) {
+            show_404();
+            return;
+        }
+        $mode_admin = !$pemilik;
 
         // Ambil pembayaran yang sudah ada
         $pembayaran = $this->pembayaran_model->get_by_pesanan($pesanan_id);
@@ -52,7 +61,7 @@ class Pembayaran_controller extends CI_Controller
 
         $data = [];
 
-        if ($this->input->method() === 'post') {
+        if ($this->input->method() === 'post' && !$mode_admin) {
 
             if ($pembayaran && $pembayaran['status'] === 'Bayar') {
                 $this->session->set_flashdata(
@@ -116,6 +125,7 @@ class Pembayaran_controller extends CI_Controller
         $data['pesanan']    = $pesanan;
         $data['pembayaran'] = $pembayaran;
         $data['total']      = $total;
+        $data['mode_admin'] = $mode_admin;
 
         $this->load->view('ecom/template/header');
         $this->load->view('ecom/pembayaran', $data);
